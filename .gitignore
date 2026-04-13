@@ -1,0 +1,14 @@
+# Compiled binaries
+stage1exe
+a.out
+*.o
+*.dSYM/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+
+# Temp files
+~$*

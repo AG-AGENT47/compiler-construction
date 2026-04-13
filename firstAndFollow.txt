@@ -1,0 +1,134 @@
+1)FIRST(<program>) : {TK_FUNID, TK_MAIN}
+Length: 2
+2)FIRST(<otherFunctions>) : {TK_FUNID, @}
+Length: 2
+2)FOLLOW(<otherFunctions>) : {TK_MAIN}
+Length: 1
+3)FIRST(<mainFunction>) : {TK_MAIN}
+Length: 1
+4)FIRST(<stmts>) : {TK_RECORD, TK_UNION, TK_DEFINETYPE, TK_TYPE, TK_ID, TK_WHILE, TK_IF, TK_READ, TK_WRITE, TK_SQL, TK_CALL, TK_RETURN}
+Length: 12
+5)FIRST(<function>) : {TK_FUNID}
+Length: 1
+6)FIRST(<input_par>) : {TK_INPUT}
+Length: 1
+7)FIRST(<output_par>) : {TK_OUTPUT, @}
+Length: 2
+7)FOLLOW(<output_par>) : {TK_SEM}
+Length: 1
+8)FIRST(<parameter_list>) : {TK_INT, TK_REAL, TK_RECORD, TK_UNION, TK_RUID}
+Length: 5
+9)FIRST(<dataType>) : {TK_INT, TK_REAL, TK_RECORD, TK_UNION, TK_RUID}
+Length: 5
+10)FIRST(<remaining_list>) : {TK_COMMA, @}
+Length: 2
+10)FOLLOW(<remaining_list>) : {TK_SQR}
+Length: 1
+11)FIRST(<primitiveDatatype>) : {TK_INT, TK_REAL}
+Length: 2
+12)FIRST(<constructedDatatype>) : {TK_RECORD, TK_UNION, TK_RUID}
+Length: 3
+13)FIRST(<typeDefinitions>) : {TK_RECORD, TK_UNION, TK_DEFINETYPE, @}
+Length: 4
+13)FOLLOW(<typeDefinitions>) : {TK_TYPE, TK_ID, TK_WHILE, TK_IF, TK_READ, TK_WRITE, TK_SQL, TK_CALL, TK_RETURN}
+Length: 9
+14)FIRST(<actualOrRedefined>) : {TK_RECORD, TK_UNION, TK_DEFINETYPE}
+Length: 3
+15)FIRST(<declarations>) : {TK_TYPE, @}
+Length: 2
+15)FOLLOW(<declarations>) : {TK_ID, TK_WHILE, TK_IF, TK_READ, TK_WRITE, TK_SQL, TK_CALL, TK_RETURN}
+Length: 8
+16)FIRST(<otherStmts>) : {TK_ID, TK_WHILE, TK_IF, TK_READ, TK_WRITE, TK_SQL, TK_CALL, @}
+Length: 8
+16)FOLLOW(<otherStmts>) : {TK_RETURN, TK_ENDWHILE, TK_ELSE, TK_ENDIF}
+Length: 4
+17)FIRST(<returnStmt>) : {TK_RETURN}
+Length: 1
+18)FIRST(<typeDefinition>) : {TK_RECORD, TK_UNION}
+Length: 2
+19)FIRST(<definetypestmt>) : {TK_DEFINETYPE}
+Length: 1
+20)FIRST(<fieldDefinitions>) : {TK_TYPE}
+Length: 1
+21)FIRST(<fieldDefinition>) : {TK_TYPE}
+Length: 1
+22)FIRST(<moreFields>) : {TK_TYPE, @}
+Length: 2
+22)FOLLOW(<moreFields>) : {TK_ENDRECORD, TK_ENDUNION}
+Length: 2
+23)FIRST(<declaration>) : {TK_TYPE}
+Length: 1
+24)FIRST(<global_or_not>) : {TK_COLON, @}
+Length: 2
+24)FOLLOW(<global_or_not>) : {TK_SEM}
+Length: 1
+25)FIRST(<stmt>) : {TK_ID, TK_WHILE, TK_IF, TK_READ, TK_WRITE, TK_SQL, TK_CALL}
+Length: 7
+26)FIRST(<assignmentStmt>) : {TK_ID}
+Length: 1
+27)FIRST(<iterativeStmt>) : {TK_WHILE}
+Length: 1
+28)FIRST(<conditionalStmt>) : {TK_IF}
+Length: 1
+29)FIRST(<ioStmt>) : {TK_READ, TK_WRITE}
+Length: 2
+30)FIRST(<funCallStmt>) : {TK_SQL, TK_CALL}
+Length: 2
+31)FIRST(<singleOrRecId>) : {TK_ID}
+Length: 1
+32)FIRST(<arithmeticExpression>) : {TK_OP, TK_ID, TK_NUM, TK_RNUM}
+Length: 4
+33)FIRST(<highPrecedenceOperator>) : {TK_MUL, TK_DIV}
+Length: 2
+34)FIRST(<lowPrecedenceOperator>) : {TK_PLUS, TK_MINUS}
+Length: 2
+35)FIRST(<option_single_constructed>) : {TK_DOT, @}
+Length: 2
+35)FOLLOW(<option_single_constructed>) : {TK_ASSIGNOP, TK_CL, TK_MUL, TK_DIV, TK_PLUS, TK_MINUS, TK_SEM, TK_LT, TK_LE, TK_EQ, TK_GT, TK_GE, TK_NE}
+Length: 13
+36)FIRST(<oneExpansion>) : {TK_DOT}
+Length: 1
+37)FIRST(<moreExpansions>) : {TK_DOT, @}
+Length: 2
+37)FOLLOW(<moreExpansions>) : {TK_ASSIGNOP, TK_CL, TK_MUL, TK_DIV, TK_PLUS, TK_MINUS, TK_SEM, TK_LT, TK_LE, TK_EQ, TK_GT, TK_GE, TK_NE}
+Length: 13
+38)FIRST(<outputParameters>) : {TK_SQL, @}
+Length: 2
+38)FOLLOW(<outputParameters>) : {TK_CALL}
+Length: 1
+39)FIRST(<inputParameters>) : {TK_SQL}
+Length: 1
+40)FIRST(<idList>) : {TK_ID}
+Length: 1
+41)FIRST(<booleanExpression>) : {TK_OP, TK_ID, TK_NUM, TK_RNUM, TK_NOT}
+Length: 5
+42)FIRST(<L>) : {TK_ELSE, TK_ENDIF}
+Length: 2
+43)FIRST(<var>) : {TK_ID, TK_NUM, TK_RNUM}
+Length: 3
+44)FIRST(<T>) : {TK_OP, TK_ID, TK_NUM, TK_RNUM}
+Length: 4
+45)FIRST(<E'>) : {TK_PLUS, TK_MINUS, @}
+Length: 3
+45)FOLLOW(<E'>) : {TK_SEM, TK_CL}
+Length: 2
+46)FIRST(<F>) : {TK_OP, TK_ID, TK_NUM, TK_RNUM}
+Length: 4
+47)FIRST(<T'>) : {TK_MUL, TK_DIV, @}
+Length: 3
+47)FOLLOW(<T'>) : {TK_PLUS, TK_MINUS, TK_SEM, TK_CL}
+Length: 4
+48)FIRST(<logicalOp>) : {TK_AND, TK_OR}
+Length: 2
+49)FIRST(<relationalOp>) : {TK_LT, TK_LE, TK_EQ, TK_GT, TK_GE, TK_NE}
+Length: 6
+50)FIRST(<optionalReturn>) : {TK_SQL, @}
+Length: 2
+50)FOLLOW(<optionalReturn>) : {TK_SEM}
+Length: 1
+51)FIRST(<more_ids>) : {TK_COMMA, @}
+Length: 2
+51)FOLLOW(<more_ids>) : {TK_SQR}
+Length: 1
+52)FIRST(<A>) : {TK_RECORD, TK_UNION}
+Length: 2
